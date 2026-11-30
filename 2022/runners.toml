@@ -1,0 +1,43 @@
+year = 2022
+
+[days.1.part_one]
+command = "python"
+args = ["1.py", "one"]
+tests = [
+  { expected = 24000, input = """1000
+2000
+3000
+
+4000
+
+5000
+6000
+
+7000
+8000
+9000
+
+10000
+""" }
+]
+
+[days.1.part_two]
+command = "python"
+args = ["1.py", "two"]
+tests = [
+  { expected = 45000, input = """1000
+2000
+3000
+
+4000
+
+5000
+6000
+
+7000
+8000
+9000
+
+10000
+""" }
+]

@@ -1,0 +1,6 @@
+year = 2026
+
+[days.1.part_one]
+command = "python"
+args = ["1.py"]
+tests = [{ expected = 20, input = "20" }]

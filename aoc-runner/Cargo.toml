@@ -1,0 +1,32 @@
+[package]
+name = "aoc-runner"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chrono = { version = "0.4.45", features = ["serde"] }
+clap = { version = "4.6.10", features = ["derive"] }
+regex = "1.13.2"
+reqwest = { version = "0.13.5", features = ["blocking", "cookies", "form"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+toml = "1.2.3"
+url = "2.5.9"
+
+[lints.clippy]
+# arithmetic_side_effects = "warn"
+as_conversions = "warn"
+exit = "warn"
+# expect_used = "warn"
+indexing_slicing = "warn"
+nursery = { level = "deny", priority = -1 }
+panic = "warn"
+panic_in_result_fn = "warn"
+pedantic = { level = "deny", priority = -1 }
+string_slice = "warn"
+todo = "warn"
+unchecked_time_subtraction = "warn"
+unimplemented = "warn"
+unreachable = "warn"
+# unwrap_used = "warn"

@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://devenv.sh/devenv.schema.json
+inputs:
+  nixpkgs:
+    url: github:cachix/devenv-nixpkgs/rolling
+  fenix:
+    url: github:nix-community/fenix/monthly
+    inputs:
+      nixpkgs:
+        follows: nixpkgs
+  western-hognose:
+    url: github:Akari202/Western-Hognose
+    inputs:
+      nixpkgs:
+        follows: nixpkgs
+  vec-utils-py:
+    # url: github:Akari202/Vec-Utils
+    url: "path:../Vec-Utils"
+    inputs:
+      nixpkgs:
+        follows: nixpkgs
