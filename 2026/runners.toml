@@ -1,5 +1,28 @@
 year = 2026
 
 [days.1]
-part_one = { command = "python", args = ["1.py"] }
-tests = [{ expected_one = 20, input = "20" }]
+part_one = { command = "awk", args = ["-f", "1.awk", "-v", "part=one"] }
+part_two = { command = "awk", args = ["-f", "1.awk", "-v", "part=two"] }
+tests = [
+  { expected_one = 186276, expected_two = 193050, input = """57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76""" }
+]

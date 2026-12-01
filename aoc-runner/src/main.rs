@@ -48,7 +48,13 @@ fn main() -> Result<(), AocError> {
     let working_dir = cli.directory.unwrap_or(current_dir()?);
     let mut aoc = Aoc::new(working_dir, cli.day, cli.part.try_into()?)?;
 
-    aoc.run(cli.command == Command::Submit)?;
-
-    Ok(())
+    match aoc.run(cli.command == Command::Submit) {
+        Ok(_) => Ok(()),
+        Err(AocError::OutputParsing(parse_error, output)) => {
+            println!("Parsing error: {parse_error}");
+            println!("\nOutput:\n{output}");
+            Ok(())
+        }
+        Err(e) => Err(e),
+    }
 }
