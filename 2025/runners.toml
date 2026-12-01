@@ -1,0 +1,42 @@
+year = 2025
+
+[days.1]
+part_one = { command = "python", args = ["1.py", "one"] }
+part_two = { command = "python", args = ["1.py", "two"] }
+tests = [{ expected_one = 3, expected_two = 6, file_input = "data/1 test" }]
+
+[days.2]
+part_one = { command = "python", args = ["2.py", "one"] }
+part_two = { command = "python", args = ["2.py", "two"] }
+tests = [
+  { expected_one = 1227775554, expected_two = 4174379265, file_input = "data/2 test" }
+]
+
+[days.3]
+part_one = { command = "python", args = ["3.py", "one"] }
+part_two = { command = "python", args = ["3.py", "two"] }
+tests = [
+  { expected_one = 357, expected_two = 3121910778619, file_input = "data/3 test" }
+]
+
+[days.4]
+part_one = { command = "python", args = ["4.py", "one"] }
+part_two = { command = "python", args = ["4.py", "two"] }
+tests = [{ expected_one = 13, expected_two = 43, file_input = "data/4 test" }]
+
+[days.5]
+part_one = { command = "python", args = ["5.py", "one"] }
+part_two = { command = "python", args = ["5.py", "two"] }
+tests = [{ expected_one = 3, expected_two = 14, file_input = "data/5 test" }]
+
+[days.6]
+part_one = { command = "python", args = ["6.py", "one"] }
+part_two = { command = "python", args = ["6.py", "two"] }
+tests = [
+  { expected_one = 4277556, expected_two = 3263827, file_input = "data/6 test" }
+]
+
+[days.7]
+part_one = { command = "python", args = ["7.py", "one"] }
+part_two = { command = "python", args = ["7.py", "two"] }
+tests = [{ expected_one = 21, expected_two = 40, file_input = "data/7 test" }]

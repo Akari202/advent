@@ -6,8 +6,13 @@
   ...
 }: {
   scripts.aoc.exec = ''
-    ${DEVENV_ROOT}/aoc-runner/target/release/aoc-runner "$@"
+    /Users/akari/Code/advent/aoc-runner/target/release/aoc-runner "$@"
   '';
+
+  packages = with pkgs; [
+    julia-bin
+  ];
+
   languages = {
     python = {
       enable = true;
@@ -16,6 +21,7 @@
         inputs.vec-utils-py.packages.${pkgs.stdenv.hostPlatform.system}.default
         ps.numpy
         ps.pyperclip
+        ps.more-itertools
       ]);
     };
     rust = {

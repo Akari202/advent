@@ -1,13 +1,13 @@
+import sys
 from logging import debug
 from math import prod
 from typing import Union
 
 import numpy as np
-from aoc import puzzle
 
-# puzzle.test_answer_one = 4277556
-# puzzle.test_answer_two = 3263827
-data = puzzle.lines()
+
+input_lines = sys.stdin.readlines()
+data = input_lines
 
 values: list[list[Union[int, str]]] = []
 for i in data:
@@ -45,9 +45,10 @@ for i in range(len(values[0])):
     debug(f"{numbers} | {op} | {total}")
     grand_total += total
 
-puzzle.submit_one(grand_total)
+if sys.argv[1] == "one":
+    print(grand_total)
 
-data = np.array([list(i) for i in puzzle.input.split("\n")[:-1]]).transpose()
+data = np.array([list(i) for i in input_lines]).transpose()
 
 debug(data)
 
@@ -87,4 +88,5 @@ match op:
 debug(f"{numbers} | {op} | {total}")
 grand_total += total
 
-puzzle.submit_two(grand_total)
+if sys.argv[1] == "two":
+    print(grand_total)

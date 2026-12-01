@@ -1,14 +1,12 @@
 import copy
+import sys
 from logging import debug
 from operator import itemgetter
 
 import numpy as np
-from aoc import puzzle
 from more_itertools import peekable
 
-# puzzle.test_answer_one = 3
-# puzzle.test_answer_two = 14
-data = puzzle.lines()
+data = [i.strip() for i in sys.stdin.readlines()]
 blank = False
 fresh_ranges: list[list[int]] = []
 available: list[int] = []
@@ -25,13 +23,13 @@ debug(len(available))
 debug(len(fresh_ranges))
 debug(max(available))
 count = 0
-for i in available:
-    for j in fresh_ranges:
-        if j[0] <= i and i <= j[1]:
-            count += 1
-            break
 
-puzzle.submit_one(count)
+if sys.argv[1] == "one":
+    for i in available:
+        for j in fresh_ranges:
+            if j[0] <= i and i <= j[1]:
+                count += 1
+                break
 
 # fresh_ranges_boolean: list[list[int]] = []
 # for i in fresh_ranges:
@@ -113,9 +111,9 @@ for i in fresh_ranges:
         fresh_ranges_boolean[-1][1] = i[1]
 
 
-count = 0
-for i in fresh_ranges_boolean:
-    # debug(f"{i[1]} - {i[0]} = {i[1] - i[0] + 1}")
-    count += i[1] - i[0] + 1
+if sys.argv[1] == "two":
+    for i in fresh_ranges_boolean:
+        # debug(f"{i[1]} - {i[0]} = {i[1] - i[0] + 1}")
+        count += i[1] - i[0] + 1
 
-puzzle.submit_two(count)
+print(count)

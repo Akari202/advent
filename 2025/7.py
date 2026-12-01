@@ -1,12 +1,11 @@
-from logging import debug
+import sys
 from collections import Counter
+from logging import debug
 
 import numpy as np
-from aoc import puzzle
 
-# puzzle.test_answer_one = 21
-# puzzle.test_answer_two = 40
-data = np.array(puzzle.char_grid())
+
+data = np.array([list(i.strip()) for i in sys.stdin.readlines()])
 
 start = np.where(data == "S")
 shape = data.shape
@@ -32,7 +31,8 @@ while beam_y < shape[0] - 1:
 
     beam_x = list(set(next_beam_x))
 
-puzzle.submit_one(count)
+if sys.argv[1] == "one":
+    print(count)
 
 # start = np.where(data == "S")
 # beam_y = start[0][0]
@@ -82,4 +82,5 @@ while beam_y < shape[0] - 1:
 
     beam_x = next_beam_x
 
-puzzle.submit_two(beam_x.total())
+if sys.argv[1] == "two":
+    print(beam_x.total())

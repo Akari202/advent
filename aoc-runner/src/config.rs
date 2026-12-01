@@ -49,18 +49,19 @@ pub enum SubmissionCheck {
 pub struct Day {
     pub part_one: Part,
     pub part_two: Option<Part>,
+    pub tests: Option<Vec<Test>>,
 }
 
 #[derive(Deserialize, Debug, Clone)]
 pub struct Part {
     pub command: String,
     pub args: Vec<String>,
-    pub tests: Option<Vec<Test>>,
 }
 
 #[derive(Deserialize, Debug, Clone)]
 pub struct Test {
-    pub expected: isize,
+    pub expected_one: isize,
+    pub expected_two: Option<isize>,
     pub input: Option<String>,
     pub file_input: Option<std::path::PathBuf>,
 }
@@ -79,6 +80,14 @@ impl Config {
             .get(&puzzle.day)
             .ok_or(AocError::DayNotFound { day: puzzle.day })?
             .get_part(puzzle.part)
+    }
+}
+impl Test {
+    pub fn get_solution(&self, part: PuzzlePart) -> Result<isize, AocError> {
+        match part {
+            PuzzlePart::One => Ok(self.expected_one),
+            PuzzlePart::Two => self.expected_two.ok_or(AocError::PartTwoNotConfigured),
+        }
     }
 }
 
@@ -177,7 +186,7 @@ impl Database {
             PuzzlePart::Two => &entry.guesses.1,
         };
         match guess {
-            Guesses::Solved(correct) => SubmissionCheck::KnownSolution(solution.cmp(correct)),
+            Guesses::Solved(correct) => SubmissionCheck::KnownSolution(correct.cmp(&solution)),
             Guesses::Unsolved {
                 less,
                 greater,

@@ -15,12 +15,9 @@ use reqwest::{Method, blocking::Client, cookie::Jar};
 
 use crate::{
     SESSION_FILE,
-    config::{Database, Grade, PuzzlePart, SubmissionCheck},
+    config::{Database, Grade, PuzzlePart, SubmissionCheck, Test},
 };
-use crate::{
-    aoc_error::AocError,
-    config::{Config, Part},
-};
+use crate::{aoc_error::AocError, config::Config};
 
 #[derive(Clone, Copy, Debug)]
 pub struct Puzzle {
@@ -31,7 +28,8 @@ pub struct Puzzle {
 
 pub struct Solution {
     command: Command,
-    part: Part,
+    tests: Vec<Test>,
+    working_dir: PathBuf,
 }
 
 pub struct Aoc {
@@ -45,6 +43,11 @@ pub struct Aoc {
 impl Solution {
     pub fn new(puzzle: Puzzle, config: &Config, pwd: &Path) -> Result<Self, AocError> {
         let part = config.get_part(puzzle)?;
+        let tests = config
+            .days
+            .get(&puzzle.day)
+            .and_then(|i| i.tests.clone())
+            .ok_or(AocError::NoTests)?;
         let mut command = Command::new(part.command.clone());
         command.args(part.args.clone());
         command.stdout(Stdio::piped());
@@ -53,7 +56,8 @@ impl Solution {
 
         Ok(Self {
             command,
-            part: part.clone(),
+            tests,
+            working_dir: pwd.to_path_buf(),
         })
     }
 
@@ -71,24 +75,25 @@ impl Solution {
             .map_err(|i| AocError::OutputParsing(i, String::from_utf8_lossy_owned(stdout_bytes)))
     }
 
-    pub fn test_solution(&mut self) -> Result<(), AocError> {
-        let tests = self.part.tests.clone().ok_or(AocError::NoTests)?;
-        for (i, j) in tests.iter().enumerate() {
-            let input = match (&j.input, &j.file_input) {
+    pub fn test_solution(&mut self, puzzle_part: PuzzlePart) -> Result<(), AocError> {
+        for i in 0..self.tests.len() {
+            let test = self.tests.get(i).expect("Iterating within length").clone();
+            let input = match (&test.input, &test.file_input) {
                 (Some(input), None) => input.clone(),
-                (None, Some(path)) => std::fs::read_to_string(path)?,
+                (None, Some(path)) => std::fs::read_to_string(self.working_dir.join(path))?,
                 (None, None) => return Err(AocError::MissingTestInput { index: i }),
                 (Some(_), Some(_)) => return Err(AocError::ExtraTestInput { index: i }),
             };
 
             let result = self.run_solution(&input)?;
+            let expected = test.get_solution(puzzle_part)?;
 
-            match j.expected.cmp(&result) {
+            match expected.cmp(&result) {
                 Grade::Equal => {}
                 grade => {
                     return Err(AocError::BadGrade {
                         grade,
-                        expected: j.expected,
+                        expected,
                         result,
                     });
                 }
@@ -169,6 +174,13 @@ impl Aoc {
     pub fn get_or_fetch_input(&mut self) -> Result<String, AocError> {
         match self.database.get_puzzle_input(self.puzzle) {
             None => {
+                let now: DateTime<Utc> = Utc::now();
+                let release_time = self.puzzle.get_release_time();
+                if release_time > now {
+                    return Err(AocError::TooEarly {
+                        duration: release_time - now,
+                    });
+                }
                 let input = self.fetch_input()?;
                 self.database.save_puzzle_input(self.puzzle, &input);
                 self.database.save_database()?;
@@ -178,7 +190,7 @@ impl Aoc {
         }
     }
 
-    fn submit_solution(&self, solution: isize) -> Result<Grade, AocError> {
+    fn submit_solution(&mut self, solution: isize) -> Result<Grade, AocError> {
         println!("Making submission request to AOC server");
         let url = self.puzzle.get_submit_url();
         let data = HashMap::from([
@@ -194,7 +206,8 @@ impl Aoc {
         let feedback = response.text()?;
         self.parse_feedback(&feedback, solution)
     }
-    fn parse_feedback(&self, feedback: &str, solution: isize) -> Result<Grade, AocError> {
+
+    fn parse_feedback(&mut self, feedback: &str, solution: isize) -> Result<Grade, AocError> {
         fn build_unknown_error(feedback: &str) -> AocError {
             let temp_dir = temp_dir();
             if let Ok(mut feedback_file) = File::create(temp_dir.join("aoc-feedback.html"))
@@ -227,8 +240,17 @@ impl Aoc {
             let text = response.text()?;
             let re = regex!(r"Your puzzle answer was <code>(\d*)<\/code>");
             #[allow(clippy::or_fun_call)]
-            let captures = re.captures(&text).ok_or(build_unknown_error(feedback))?;
-            let correct: isize = captures[1].parse()?;
+            let mut captures = re.captures_iter(&text);
+
+            let correct: isize = captures
+                .nth(usize::from(u8::from(self.puzzle.part)) - 1)
+                .and_then(|i| i.get(1)) // Change to .get(0) if you want the full match
+                .ok_or_else(|| build_unknown_error(feedback))?
+                .as_str()
+                .parse()
+                .map_err(|_| build_unknown_error(feedback))?;
+
+            self.database.save_guess(self.puzzle, correct, Grade::Equal);
             Ok(correct.cmp(&solution))
         } else {
             Err(build_unknown_error(feedback))
@@ -260,7 +282,7 @@ impl Aoc {
     pub fn run(&mut self, submit: bool) -> Result<(), AocError> {
         let mut solution = self.init_solution()?;
         println!("Running test cases");
-        solution.test_solution()?;
+        solution.test_solution(self.puzzle.part)?;
         println!("Test cases pass");
         if submit {
             println!("Running full input");
