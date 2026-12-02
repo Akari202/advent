@@ -1,21 +1,17 @@
 import math
 import re
+import sys
 from enum import Enum
 from typing import Optional
 
 import numpy as np
-from aoc import puzzle
 from numpy._core.numeric import dtype
 from numpy._typing import NDArray
 from numpy.matlib import char
 from numpy.strings import isdigit
 from utils import expand
 
-# puzzle.test_answer_one = 4361
-# puzzle.test_answer_two = 467835
-
-data = np.array(puzzle.char_grid())
-# print(data)
+data = np.array([list(i.strip()) for i in sys.stdin.readlines()])
 
 
 def check(index: tuple[int, int]) -> tuple[bool, int]:
@@ -35,14 +31,16 @@ def check(index: tuple[int, int]) -> tuple[bool, int]:
 
 
 total = 0
-for i, j in np.ndenumerate(data):
-    if isdigit(j) and not (i[1] < data.shape[1] - 1 and isdigit(data[i[0], i[1] + 1])):
-        checked = check(i)
-        # print(checked)
-        if checked[0]:
-            total += checked[1]
 
-puzzle.submit_one(total)
+if sys.argv[1] == "one":
+    for i, j in np.ndenumerate(data):
+        if isdigit(j) and not (
+            i[1] < data.shape[1] - 1 and isdigit(data[i[0], i[1] + 1])
+        ):
+            checked = check(i)
+            # print(checked)
+            if checked[0]:
+                total += checked[1]
 
 
 def expand_number_right(index: tuple[int, int], data: NDArray[Any]) -> list[int]:
@@ -84,18 +82,18 @@ def expand_number(index: tuple[int, int], data: NDArray[Any]) -> Optional[int]:
     return value
 
 
-total = 0
-for i, j in np.ndenumerate(data):
-    if j == "*":
-        coords = expand(i, shape=data.shape)
-        numbers: set[int] = set()
-        for k in coords:
-            num = expand_number(k, data)
-            # print(f"{num=} | {numbers=}")
-            if num is not None:
-                numbers.add(num)
-        if len(numbers) == 2:
-            # print(numbers)
-            total += math.prod(list(numbers))
+if sys.argv[1] == "two":
+    for i, j in np.ndenumerate(data):
+        if j == "*":
+            coords = expand(i, shape=data.shape)
+            numbers: set[int] = set()
+            for k in coords:
+                num = expand_number(k, data)
+                # print(f"{num=} | {numbers=}")
+                if num is not None:
+                    numbers.add(num)
+            if len(numbers) == 2:
+                # print(numbers)
+                total += math.prod(list(numbers))
 
-puzzle.submit_two(total)
+print(total)

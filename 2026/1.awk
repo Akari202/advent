@@ -15,7 +15,7 @@ END {
 		indices[++j] = tmp[2]
 	}
 	if (part == "one") {
-		print indices[num] * indices[num - 1] * indices[num - 2]
+		print indices[n] * indices[n - 1] * indices[n - 2]
 	}
 	if (part == "two") {
 		print indices[1] * indices[2] * indices[3]

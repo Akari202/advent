@@ -14,6 +14,7 @@
   ];
 
   languages = {
+    c.enable = true;
     python = {
       enable = true;
       package = pkgs.python3.withPackages (ps: [

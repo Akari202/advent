@@ -1,0 +1,21 @@
+year = 2023
+
+[days.1]
+part_one = { command = "python", args = ["1.py", "one"] }
+part_two = { command = "python", args = ["1.py", "two"] }
+tests = [{ expected_one = 242, expected_two = 281, file_input = "data/1 test" }]
+
+[days.2]
+part_one = { command = "python", args = ["2.py", "one"] }
+part_two = { command = "python", args = ["2.py", "two"] }
+tests = [{ expected_one = 8, expected_two = 2286, file_input = "data/2 test" }]
+
+[days.3]
+part_one = { command = "python", args = ["3.py", "one"] }
+part_two = { command = "python", args = ["3.py", "two"] }
+tests = [{ expected_one = 4361, expected_two = 467835, file_input = "data/3 test" }]
+
+[days.4]
+part_one = { command = "python", args = ["4.py", "one"] }
+part_two = { command = "python", args = ["4.py", "two"] }
+tests = [{ expected_one = 13, expected_two = 30, file_input = "data/4 test" }]
