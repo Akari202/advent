@@ -1,6 +1,5 @@
 #include <stdint.h>
 #include <stdio.h>
-#include <string.h>
 #include <sys/param.h>
 #include <unistd.h>
 
@@ -74,6 +73,7 @@ void part_two() {
     }
   }
 
+  // Im just really bad at reading the problem smh
   // int direction = 1;
   // int i = 0;
   // int j = 5;

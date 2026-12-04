@@ -15,6 +15,7 @@
 
   languages = {
     c.enable = true;
+    elixir.enable = true;
     python = {
       enable = true;
       package = pkgs.python3.withPackages (ps: [

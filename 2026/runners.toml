@@ -11,10 +11,70 @@ part_one = { command = "./2", args = ["1"] }
 part_two = { command = "./2", args = ["2"] }
 tests = [
   { expected_one = 35, expected_two = 35, input = "vvvvvv" },
-  { expected_one = 32, expected_two = 32, input = "rybryb" },
+  { expected_one = 16, expected_two = 32, input = "rybryb" },
   { expected_one = 23, expected_two = 103, input = "roygbvroygbvroygbv" },
   { expected_one = 21, expected_two = 33, input = "vrvbvg" },
   { expected_one = 16, expected_two = 25, input = "obbvb" },
   { expected_one = 11, expected_two = 31, input = "roygbv" },
   { expected_one = 30, expected_two = 31, input = "vbgyor" },
+]
+
+[days.3]
+part_one = { command = "elixir", args = ["3.exs", "one"] }
+part_two = { command = "elixir", args = ["3.exs", "two"] }
+tests = [
+  { expected_one = 5, expected_two = 6, input = """###
+###
+###""" },
+  { expected_one = 30, expected_two = 50, input = """#####
+#####
+#####
+#####
+#####""" },
+  { expected_one = 91, expected_two = 196, input = """#######
+#######
+#######
+#######
+#######
+#######
+#######""" },
+  { expected_one = 0, expected_two = 1, input = """.....
+.#...
+....#
+.....
+#....
+...#.""" },
+  { expected_one = 5, expected_two = 6, input = """#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#""" },
+  { expected_one = 1, expected_two = 1, input = """#...#
+.....
+.....
+.....
+#...#""" },
+  { expected_one = 0, expected_two = 1, input = """....#..
+.......
+#......
+.......
+......#
+.......
+..#....""" },
+  { expected_one = 0, expected_two = 6, input = """..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..""" },
+  { expected_one = 1, expected_two = 5, input = """#.###
+.##.#
+##.##
+.#.#.
+.##.#""" },
+  { expected_one = 1, expected_two = 1, input = """##
+##""" },
 ]

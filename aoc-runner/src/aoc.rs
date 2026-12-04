@@ -88,7 +88,7 @@ impl Solution {
             let result = self.run_solution(&input)?;
             let expected = test.get_solution(puzzle_part)?;
 
-            match expected.cmp(&result) {
+            match result.cmp(&expected) {
                 Grade::Equal => {}
                 grade => {
                     return Err(AocError::BadGrade {
@@ -251,7 +251,7 @@ impl Aoc {
                 .map_err(|_| build_unknown_error(feedback))?;
 
             self.database.save_guess(self.puzzle, correct, Grade::Equal);
-            Ok(correct.cmp(&solution))
+            Ok(solution.cmp(&correct))
         } else {
             Err(build_unknown_error(feedback))
         }

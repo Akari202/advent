@@ -186,7 +186,7 @@ impl Database {
             PuzzlePart::Two => &entry.guesses.1,
         };
         match guess {
-            Guesses::Solved(correct) => SubmissionCheck::KnownSolution(correct.cmp(&solution)),
+            Guesses::Solved(correct) => SubmissionCheck::KnownSolution(solution.cmp(correct)),
             Guesses::Unsolved {
                 less,
                 greater,
