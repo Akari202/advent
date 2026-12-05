@@ -69,7 +69,7 @@ impl Solution {
         let output = child.wait_with_output()?.exit_ok()?;
         let stdout_bytes = output.stdout;
         let mut stdout_bytes_trimmed = stdout_bytes.clone();
-        stdout_bytes_trimmed.retain(|&i| i != b'\n' && i != b'\r');
+        stdout_bytes_trimmed.retain(|&i| i != b'\n' && i != b'\r' && i != b' ' && i != b'\t');
 
         isize::from_ascii_bytes(&stdout_bytes_trimmed)
             .map_err(|i| AocError::OutputParsing(i, String::from_utf8_lossy_owned(stdout_bytes)))

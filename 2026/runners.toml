@@ -78,3 +78,9 @@ tests = [
   { expected_one = 1, expected_two = 1, input = """##
 ##""" },
 ]
+
+[days.4]
+compile = { command = "gfortran", args = ["4.f90", "-o", "4"] }
+part_one = { command = "./4", args = ["one"] }
+part_two = { command = "./4", args = ["two"] }
+tests = [{ expected_one = 31, expected_two = 16, file_input = "data/4 test" }, { expected_one = 5, expected_two = 5, input = "o??v???y" }, { expected_one = 2, expected_two = 2, input = "?rv" }, { expected_one = 3, expected_two = 3, input = "rgbrgbrg" }, { expected_one = 4, expected_two = 4, input = "??bg?v??" }, { expected_one = 1, expected_two = 1, input = "??b?????" }, { expected_one = 1, expected_two = 1, input = "???" }]
