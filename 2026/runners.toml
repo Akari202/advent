@@ -7,6 +7,7 @@ tests = [{ expected_one = 186276, expected_two = 193050, file_input = "data/1 te
 
 [days.2]
 compile = { command = "make", args = ["2"] }
+clean = ["2"]
 part_one = { command = "./2", args = ["1"] }
 part_two = { command = "./2", args = ["2"] }
 tests = [
@@ -81,6 +82,33 @@ tests = [
 
 [days.4]
 compile = { command = "gfortran", args = ["4.f90", "-o", "4"] }
+clean = ["4"]
 part_one = { command = "./4", args = ["one"] }
 part_two = { command = "./4", args = ["two"] }
-tests = [{ expected_one = 31, expected_two = 16, file_input = "data/4 test" }, { expected_one = 5, expected_two = 5, input = "o??v???y" }, { expected_one = 2, expected_two = 2, input = "?rv" }, { expected_one = 3, expected_two = 3, input = "rgbrgbrg" }, { expected_one = 4, expected_two = 4, input = "??bg?v??" }, { expected_one = 1, expected_two = 1, input = "??b?????" }, { expected_one = 1, expected_two = 1, input = "???" }]
+tests = [{ expected_one = 31, expected_two = 16, file_input = "data/4 test" }, { expected_one = 5, expected_two = 5, input = "o??v???y" }, { expected_one = 3, expected_two = 3, input = "rgbrgbrg" }, { expected_one = 4, expected_two = 4, input = "??bg?v??" }, { expected_one = 1, expected_two = 1, input = "??b?????" }, { expected_one = 2, expected_two = 2, input = "?rv" }, { expected_one = 1, expected_two = 1, input = "???" }]
+
+[days.5]
+compile = { command = "go", args = ["build", "5.go"] }
+clean = ["5"]
+part_one = { command = "./5", args = ["one"] }
+part_two = { command = "./5", args = ["two"] }
+tests = [
+  { expected_one = 4268, expected_two = 35332647, input = "[9] [*9] [/2] [1->9] [oct] [bksp]" },
+  { expected_one = 1107, input = "[9] [bksp]" },
+  { expected_one = 1107, input = "[9]" },
+]
+
+[days.6]
+part_one = { command = "julia", args = ["6.jl", "one"] }
+part_two = { command = "julia", args = ["6.jl", "two"] }
+tests = [
+  { expected_one = 6, expected_two = 0, file_input = "data/6 test" },
+]
+
+[days.7]
+# 14174, 16656
+part_one = { command = "kotlin", args = ["7.kts", "one"] }
+part_two = { command = "kotlin", args = ["7.kts", "two"] }
+tests = [
+  # { expected_one = 6, expected_two = 0, file_input = "data/7 test" },
+]

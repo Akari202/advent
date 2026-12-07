@@ -9,13 +9,16 @@
     /Users/akari/Code/advent/aoc-runner/target/release/aoc-runner "$@"
   '';
 
-  packages = with pkgs; [
-    julia-bin
-  ];
+  # packages = with pkgs; [
+  # ];
 
   languages = {
     c.enable = true;
+    go.enable = true;
+    haskell.enable = true;
     elixir.enable = true;
+    kotlin.enable = true;
+    julia.enable = true;
     python = {
       enable = true;
       package = pkgs.python3.withPackages (ps: [
