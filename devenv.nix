@@ -9,8 +9,15 @@
     /Users/akari/Code/advent/aoc-runner/target/release/aoc-runner "$@"
   '';
 
-  # packages = with pkgs; [
-  # ];
+  packages = with pkgs; [
+    sbcl
+    # (sbcl.withPackages (lispPkgs:
+    #   with lispPkgs; [
+    #     split-sequence
+    #     parse-float
+    #     gtwiwtg
+    #   ]))
+  ];
 
   languages = {
     c.enable = true;

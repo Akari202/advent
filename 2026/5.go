@@ -40,42 +40,50 @@ func (s set) add(val int) {
 	s[val] = struct{}{}
 }
 
+func (s set) has(val int) bool {
+	_, ok := s[val]
+	return ok
+}
+
+func calculate_button(button string, time int) int {
+	old_time := time
+	switch button {
+	case "[bksp]":
+		time = (time - time%10) / 10
+	case "[oct]":
+		new_time, _ := strconv.Atoi(strconv.FormatInt(int64(time), 8))
+		time = new_time
+	case "[8]":
+		time = time*10 + 8
+	case "[9]":
+		time = time*10 + 9
+	case "[*6]":
+		time = time * 6
+	case "[*7]":
+		time = time * 7
+	case "[*9]":
+		time = time * 9
+	case "[/2]":
+		time = time / 2
+	case "[1->9]":
+		new_time, _ := strconv.Atoi(strings.Replace(strconv.FormatInt(int64(time), 10), "1", "9", -1))
+		time = new_time
+	case "[0->5]":
+		new_time, _ := strconv.Atoi(strings.Replace(strconv.FormatInt(int64(time), 10), "0", "5", -1))
+		time = new_time
+	}
+	if time > 9999 {
+		time = old_time
+	}
+	// fmt.Printf("%d -> %s -> %d\n", old_time, button, time)
+	return time
+}
+
 func calculate_time(sequence []string) int {
 	time := 0
-
 	// fmt.Printf("Analyzing sequence: %v\n", sequence)
-
 	for i := range sequence {
-		old_time := time
-		switch sequence[i] {
-		case "[bksp]":
-			time = (time - time%10) / 10
-		case "[oct]":
-			new_time, _ := strconv.Atoi(strconv.FormatInt(int64(time), 8))
-			time = new_time
-		case "[8]":
-			time = time*10 + 8
-		case "[9]":
-			time = time*10 + 9
-		case "[*6]":
-			time = time * 6
-		case "[*7]":
-			time = time * 7
-		case "[*9]":
-			time = time * 9
-		case "[/2]":
-			time = time / 2
-		case "[1->9]":
-			new_time, _ := strconv.Atoi(strings.Replace(strconv.FormatInt(int64(time), 10), "1", "9", -1))
-			time = new_time
-		case "[0->5]":
-			new_time, _ := strconv.Atoi(strings.Replace(strconv.FormatInt(int64(time), 10), "0", "5", -1))
-			time = new_time
-		}
-		if time > 9999 {
-			time = old_time
-		}
-		// fmt.Printf("%d -> %s -> %d\n", old_time, sequence[i], time)
+		time = calculate_button(sequence[i], time)
 	}
 	return time
 }
@@ -103,16 +111,21 @@ func part_one(buttons []string) {
 
 func part_two(buttons []string) {
 	all_times := set{}
-	for i := 1; i <= 15; i++ {
-		// old_len := len(all_times)
-		// subsets := CombinationsWithRepetition(buttons, i)
-		CombinationsWithRepetition(buttons, i)
-		// for j := range subsets {
-		// 	all_times.add(calculate_time(subsets[j]))
-		// }
-		// if len(all_times) == old_len {
-		// 	break
-		// }
+	all_times.add(0)
+	changed := true
+	for changed {
+		changed = false
+		for time := range all_times {
+			// fmt.Println(time)
+			for i := range buttons {
+				new := calculate_button(buttons[i], time)
+
+				if !all_times.has(new) {
+					all_times.add(new)
+					changed = true
+				}
+			}
+		}
 	}
 
 	time := 0
