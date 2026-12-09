@@ -114,10 +114,13 @@ tests = [
 ]
 
 [days.8]
+# "qckhtgkcntgrrkhh"
+# "kgthkrqtncthkrqc"
 part_one = { command = "sbcl", args = ["--script", "8.lisp", "one"] }
+part_two = { command = "sbcl", args = ["--script", "8.lisp", "two"] }
 tests = [
   # "dceacbed"
   { expected_one = 0, input = """Seed: abcde
-  Password start: 60
-  Password length: 8""" },
+Password start: 60
+Password length: 8""" },
 ]
